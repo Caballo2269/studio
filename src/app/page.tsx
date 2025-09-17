@@ -1,3 +1,33 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Header from "@/app/components/header";
+import GenerateTextForm from "@/app/components/generate-text-form";
+import SummarizeContentForm from "@/app/components/summarize-content-form";
+import AdjustToneForm from "@/app/components/adjust-tone-form";
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col items-center min-h-screen p-4 md:p-8">
+      <div className="w-full max-w-4xl">
+        <Header />
+        <main className="mt-8">
+          <Tabs defaultValue="generate" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="generate">Generate Text</TabsTrigger>
+              <TabsTrigger value="summarize">Summarize Content</TabsTrigger>
+              <TabsTrigger value="adjust">Adjust Tone</TabsTrigger>
+            </TabsList>
+            <TabsContent value="generate" className="mt-6">
+              <GenerateTextForm />
+            </TabsContent>
+            <TabsContent value="summarize" className="mt-6">
+              <SummarizeContentForm />
+            </TabsContent>
+            <TabsContent value="adjust" className="mt-6">
+              <AdjustToneForm />
+            </TabsContent>
+          </Tabs>
+        </main>
+      </div>
+    </div>
+  );
 }
