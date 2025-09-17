@@ -34,24 +34,6 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
   return chatFlow(input);
 }
 
-const prompt = ai.definePrompt({
-    name: 'chatPrompt',
-    input: { schema: ChatInputSchema },
-    output: { schema: ChatOutputSchema },
-    prompt: `Eres un asistente de IA útil. Responde a la pregunta del usuario basándote en el historial de la conversación.
-
-{{#each history}}
-{{#if (eq role "user")}}
-User: {{{this.content}}}
-{{else}}
-AI: {{{this.content}}}
-{{/if}}
-{{/each}}
-User: {{{message}}}
-AI: `,
-});
-
-
 const chatFlow = ai.defineFlow(
   {
     name: 'chatFlow',
@@ -59,7 +41,18 @@ const chatFlow = ai.defineFlow(
     outputSchema: ChatOutputSchema,
   },
   async (input) => {
-    const { output } = await prompt(input);
-    return output!;
+    const { message, history } = input;
+
+    const llmHistory = history.map(h => ({
+      role: h.role,
+      content: [{text: h.content}]
+    }));
+
+    const result = await ai.generate({
+      history: llmHistory,
+      prompt: message
+    });
+    
+    return { reply: result.text() };
   }
 );
