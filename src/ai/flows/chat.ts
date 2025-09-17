@@ -41,11 +41,11 @@ const prompt = ai.definePrompt({
     prompt: `Eres un asistente de IA útil. Responde a la pregunta del usuario basándote en el historial de la conversación.
 
 {{#each history}}
-  {{#if (eq this.role 'user')}}
-    User: {{{this.content}}}
-  {{else}}
-    AI: {{{this.content}}}
-  {{/if}}
+{{#if (eq role "user")}}
+User: {{{this.content}}}
+{{else}}
+AI: {{{this.content}}}
+{{/if}}
 {{/each}}
 User: {{{message}}}
 AI: `,
