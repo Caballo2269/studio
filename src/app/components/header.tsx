@@ -52,7 +52,7 @@ export default function Header() {
         )}
       </div>
       <AiGreneLogo />
-      <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
+      <h1 className="text-4xl tracking-tight text-foreground sm:text-5xl font-headline">
         AiGrene <span className="text-red-500" style={{filter: 'drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 5px #39ff14)'}}>☣</span>
       </h1>
       <p className="mt-2 max-w-2xl text-lg text-muted-foreground">

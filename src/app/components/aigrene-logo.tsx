@@ -4,7 +4,7 @@ export const AiGreneLogo = ({ className, ...props }: React.SVGProps<SVGSVGElemen
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 512 512"
-      className={cn("w-10 h-10 text-primary", className)}
+      className={cn("w-10 h-10 text-foreground", className)}
       {...props}
       fill="currentColor"
     >

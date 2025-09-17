@@ -98,7 +98,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center justify-center gap-2 text-center mb-6">
           <AiGreneLogo />
-          <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">
+          <h1 className="text-3xl tracking-tight text-foreground font-headline">
             AiGrene <span className="text-red-500" style={{filter: 'drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 5px #39ff14)'}}>☣</span>
           </h1>
         </div>
