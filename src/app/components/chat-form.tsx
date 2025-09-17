@@ -42,14 +42,17 @@ export default function ChatForm() {
     },
   });
 
-  useEffect(() => {
-    // Scroll to bottom when new messages are added
+  const scrollToBottom = () => {
     if (scrollAreaRef.current) {
         const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
         if (viewport) {
             viewport.scrollTop = viewport.scrollHeight;
         }
     }
+  }
+
+  useEffect(() => {
+    scrollToBottom();
   }, [messages]);
 
 
@@ -58,14 +61,45 @@ export default function ChatForm() {
     setError(null);
     
     const userMessage: Message = { id: uuidv4(), role: "user", text: data.message };
-    setMessages((prev) => [...prev, userMessage]);
+    const currentMessages = [...messages, userMessage];
+    setMessages(currentMessages);
     form.reset();
 
     try {
-      const history = messages.map(m => ({role: m.role, content: m.text}));
-      const result = await chat({ message: data.message, history });
-      const modelMessage: Message = { id: uuidv4(), role: "model", text: result.reply };
-      setMessages((prev) => [...prev, modelMessage]);
+      const history = currentMessages.filter(m => m.role !== 'model' || m.text).map(m => ({role: m.role, content: m.text}));
+      
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        body: JSON.stringify({ message: data.message, history }),
+      });
+
+      if (!response.ok || !response.body) {
+        const errorText = await response.text();
+        throw new Error(errorText || "La respuesta de la red no fue correcta.");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let done = false;
+
+      const modelMessageId = uuidv4();
+      let modelMessageText = "";
+
+      setMessages(prev => [...prev, { id: modelMessageId, role: "model", text: "" }]);
+      
+      while (!done) {
+        const { value, done: streamDone } = await reader.read();
+        done = streamDone;
+        const chunk = decoder.decode(value, { stream: true });
+        modelMessageText += chunk;
+
+        setMessages(prev => prev.map(m => 
+          m.id === modelMessageId 
+            ? { ...m, text: modelMessageText } 
+            : m
+        ));
+      }
+
     } catch (e: any) {
       setError(e.message || "Ocurrió un error inesperado.");
     } finally {

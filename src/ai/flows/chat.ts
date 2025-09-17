@@ -11,6 +11,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { experimental_streamText } from 'genkit/next';
 
 const ChatHistorySchema = z.array(
     z.object({
@@ -25,34 +26,20 @@ const ChatInputSchema = z.object({
 });
 export type ChatInput = z.infer<typeof ChatInputSchema>;
 
-const ChatOutputSchema = z.object({
-  reply: z.string().describe('The AI\'s reply.'),
-});
-export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 
-export async function chat(input: ChatInput): Promise<ChatOutput> {
-  return chatFlow(input);
+export async function chat(input: ChatInput) {
+  const { message, history } = input;
+
+  const llmHistory = history.map(h => ({
+    role: h.role,
+    content: [{text: h.content}]
+  }));
+
+  const stream = await ai.generate({
+    history: llmHistory,
+    prompt: message,
+    stream: true,
+  });
+  
+  return experimental_streamText(stream);
 }
-
-const chatFlow = ai.defineFlow(
-  {
-    name: 'chatFlow',
-    inputSchema: ChatInputSchema,
-    outputSchema: ChatOutputSchema,
-  },
-  async (input) => {
-    const { message, history } = input;
-
-    const llmHistory = history.map(h => ({
-      role: h.role,
-      content: [{text: h.content}]
-    }));
-
-    const result = await ai.generate({
-      history: llmHistory,
-      prompt: message
-    });
-    
-    return { reply: result.text };
-  }
-);
