@@ -11,12 +11,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateTextFromPromptInputSchema = z.object({
-  prompt: z.string().describe('The prompt to generate text from.'),
+  prompt: z.string().describe('El prompt para generar texto.'),
 });
 export type GenerateTextFromPromptInput = z.infer<typeof GenerateTextFromPromptInputSchema>;
 
 const GenerateTextFromPromptOutputSchema = z.object({
-  text: z.string().describe('The generated text.'),
+  text: z.string().describe('El texto generado.'),
 });
 export type GenerateTextFromPromptOutput = z.infer<typeof GenerateTextFromPromptOutputSchema>;
 

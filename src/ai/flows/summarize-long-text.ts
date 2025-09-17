@@ -1,4 +1,3 @@
-// Summarize a long text
 'use server';
 /**
  * @fileOverview A text summarization AI agent.
@@ -12,12 +11,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeLongTextInputSchema = z.object({
-  text: z.string().describe('The long text to summarize.'),
+  text: z.string().describe('El texto largo para resumir.'),
 });
 export type SummarizeLongTextInput = z.infer<typeof SummarizeLongTextInputSchema>;
 
 const SummarizeLongTextOutputSchema = z.object({
-  summary: z.string().describe('The summary of the text.'),
+  summary: z.string().describe('El resumen del texto.'),
 });
 export type SummarizeLongTextOutput = z.infer<typeof SummarizeLongTextOutputSchema>;
 
@@ -29,7 +28,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeLongTextPrompt',
   input: {schema: SummarizeLongTextInputSchema},
   output: {schema: SummarizeLongTextOutputSchema},
-  prompt: `Summarize the following text.  Try to keep the summary to under 200 words.\n\nText: {{{text}}}`,
+  prompt: `Resume el siguiente texto. Intenta que el resumen tenga menos de 200 palabras.\n\nTexto: {{{text}}}`,
 });
 
 const summarizeLongTextFlow = ai.defineFlow(

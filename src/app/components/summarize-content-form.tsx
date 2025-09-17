@@ -14,7 +14,7 @@ import { summarizeLongText } from "@/ai/flows/summarize-long-text";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const formSchema = z.object({
-  text: z.string().min(50, "Text must be at least 50 characters to summarize."),
+  text: z.string().min(50, "El texto debe tener al menos 50 caracteres para ser resumido."),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -38,8 +38,9 @@ export default function SummarizeContentForm() {
     try {
       const result = await summarizeLongText(data);
       setOutput(result.summary);
-    } catch (e: any) {
-      setError(e.message || "An unexpected error occurred.");
+    } catch (e: any)
+{
+      setError(e.message || "Ocurrió un error inesperado.");
     } finally {
       setIsLoading(false);
     }
@@ -49,8 +50,8 @@ export default function SummarizeContentForm() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Content Summarization</CardTitle>
-          <CardDescription>Paste a long piece of text to get a concise summary.</CardDescription>
+          <CardTitle className="font-headline">Resumen de Contenido</CardTitle>
+          <CardDescription>Pega un texto largo para obtener un resumen conciso.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -60,10 +61,10 @@ export default function SummarizeContentForm() {
                 name="text"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Text to Summarize</FormLabel>
+                    <FormLabel>Texto a Resumir</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Paste your article, report, or any long text here..."
+                        placeholder="Pega tu artículo, informe o cualquier texto largo aquí..."
                         rows={10}
                         {...field}
                       />
@@ -76,12 +77,12 @@ export default function SummarizeContentForm() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Summarizing...
+                    Resumiendo...
                   </>
                 ) : (
                   <>
                     <BookText className="mr-2 h-4 w-4" />
-                    Summarize
+                    Resumir
                   </>
                 )}
               </Button>
@@ -90,7 +91,7 @@ export default function SummarizeContentForm() {
         </CardContent>
       </Card>
       
-      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Summary" />
+      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Resumen" />
     </div>
   );
 }

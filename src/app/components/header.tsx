@@ -8,7 +8,7 @@ export default function Header() {
         AiGrene <span className="text-accent">☣</span>
       </h1>
       <p className="mt-2 max-w-2xl text-lg text-muted-foreground">
-        Your intelligent assistant for text generation, summarization, and tone adjustment.
+        Tu asistente inteligente para la generación de texto, resumen y ajuste de tono.
       </p>
     </header>
   );

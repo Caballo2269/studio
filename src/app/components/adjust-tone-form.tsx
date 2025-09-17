@@ -14,11 +14,11 @@ import OutputDisplay from "./output-display";
 import { adjustTextTone } from "@/ai/flows/adjust-text-tone";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const tones = ["Formal", "Casual", "Friendly", "Professional", "Witty"];
+const tones = ["Formal", "Casual", "Amistoso", "Profesional", "Ingenioso"];
 
 const formSchema = z.object({
-  text: z.string().min(1, "Text is required."),
-  tone: z.string({ required_error: "Please select a tone." }),
+  text: z.string().min(1, "El texto es obligatorio."),
+  tone: z.string({ required_error: "Por favor, selecciona un tono." }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -43,7 +43,7 @@ export default function AdjustToneForm() {
       const result = await adjustTextTone(data);
       setOutput(result.adjustedText);
     } catch (e: any) {
-      setError(e.message || "An unexpected error occurred.");
+      setError(e.message || "Ocurrió un error inesperado.");
     } finally {
       setIsLoading(false);
     }
@@ -53,8 +53,8 @@ export default function AdjustToneForm() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Tone Adjustment</CardTitle>
-          <CardDescription>Modify the tone of your text to better suit your audience.</CardDescription>
+          <CardTitle className="font-headline">Ajuste de Tono</CardTitle>
+          <CardDescription>Modifica el tono de tu texto para adaptarlo mejor a tu audiencia.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -64,10 +64,10 @@ export default function AdjustToneForm() {
                 name="text"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Text</FormLabel>
+                    <FormLabel>Tu Texto</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Enter the text you want to modify."
+                        placeholder="Introduce el texto que quieres modificar."
                         rows={5}
                         {...field}
                       />
@@ -81,11 +81,11 @@ export default function AdjustToneForm() {
                 name="tone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Target Tone</FormLabel>
+                    <FormLabel>Tono Deseado</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a tone" />
+                          <SelectValue placeholder="Selecciona un tono" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -102,12 +102,12 @@ export default function AdjustToneForm() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Adjusting...
+                    Ajustando...
                   </>
                 ) : (
                   <>
                     <Mic className="mr-2 h-4 w-4" />
-                    Adjust Tone
+                    Ajustar Tono
                   </>
                 )}
               </Button>
@@ -116,7 +116,7 @@ export default function AdjustToneForm() {
         </CardContent>
       </Card>
       
-      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Adjusted Text" />
+      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Texto Ajustado" />
     </div>
   );
 }

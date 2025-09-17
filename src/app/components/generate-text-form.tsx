@@ -14,7 +14,7 @@ import { generateTextFromPrompt } from "@/ai/flows/generate-text-from-prompt";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const formSchema = z.object({
-  prompt: z.string().min(1, "Prompt is required."),
+  prompt: z.string().min(1, "El prompt es obligatorio."),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -39,7 +39,7 @@ export default function GenerateTextForm() {
       const result = await generateTextFromPrompt(data);
       setOutput(result.text);
     } catch (e: any) {
-      setError(e.message || "An unexpected error occurred.");
+      setError(e.message || "Ocurrió un error inesperado.");
     } finally {
       setIsLoading(false);
     }
@@ -49,8 +49,8 @@ export default function GenerateTextForm() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Text Generation</CardTitle>
-          <CardDescription>Enter a prompt to generate text with AI.</CardDescription>
+          <CardTitle className="font-headline">Generación de Texto</CardTitle>
+          <CardDescription>Introduce un prompt para generar texto con IA.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -60,10 +60,10 @@ export default function GenerateTextForm() {
                 name="prompt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Prompt</FormLabel>
+                    <FormLabel>Tu Prompt</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Write a short story about a robot who discovers music."
+                        placeholder="Ej: Escribe una historia corta sobre un robot que descubre la música."
                         rows={5}
                         {...field}
                       />
@@ -76,12 +76,12 @@ export default function GenerateTextForm() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Generando...
                   </>
                 ) : (
                   <>
                     <Send className="mr-2 h-4 w-4" />
-                    Generate Text
+                    Generar Texto
                   </>
                 )}
               </Button>
@@ -90,7 +90,7 @@ export default function GenerateTextForm() {
         </CardContent>
       </Card>
 
-      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Generated Text" />
+      <OutputDisplay isLoading={isLoading} output={output} error={error} title="Texto Generado" />
     </div>
   );
 }

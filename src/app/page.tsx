@@ -12,9 +12,9 @@ export default function Home() {
         <main className="mt-8">
           <Tabs defaultValue="generate" className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="generate">Generate Text</TabsTrigger>
-              <TabsTrigger value="summarize">Summarize Content</TabsTrigger>
-              <TabsTrigger value="adjust">Adjust Tone</TabsTrigger>
+              <TabsTrigger value="generate">Generar Texto</TabsTrigger>
+              <TabsTrigger value="summarize">Resumir Contenido</TabsTrigger>
+              <TabsTrigger value="adjust">Ajustar Tono</TabsTrigger>
             </TabsList>
             <TabsContent value="generate" className="mt-6">
               <GenerateTextForm />

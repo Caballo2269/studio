@@ -12,17 +12,17 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AdjustTextToneInputSchema = z.object({
-  text: z.string().describe('The text to adjust the tone of.'),
+  text: z.string().describe('El texto cuyo tono se va a ajustar.'),
   tone: z
     .string()
     .describe(
-      'The desired tone of the text (e.g., formal, informal, friendly).'
+      'El tono deseado del texto (p. ej., formal, informal, amistoso).'
     ),
 });
 export type AdjustTextToneInput = z.infer<typeof AdjustTextToneInputSchema>;
 
 const AdjustTextToneOutputSchema = z.object({
-  adjustedText: z.string().describe('The text with the adjusted tone.'),
+  adjustedText: z.string().describe('El texto con el tono ajustado.'),
 });
 export type AdjustTextToneOutput = z.infer<typeof AdjustTextToneOutputSchema>;
 
@@ -34,12 +34,12 @@ const prompt = ai.definePrompt({
   name: 'adjustTextTonePrompt',
   input: {schema: AdjustTextToneInputSchema},
   output: {schema: AdjustTextToneOutputSchema},
-  prompt: `You are a helpful AI assistant that adjusts the tone of a given text to the specified tone.
+  prompt: `Eres un asistente de IA útil que ajusta el tono de un texto dado al tono especificado.
 
-Text: {{{text}}}
-Desired tone: {{{tone}}}
+Texto: {{{text}}}
+Tono deseado: {{{tone}}}
 
-Please provide the adjusted text:`,
+Proporcione el texto ajustado:`,
 });
 
 const adjustTextToneFlow = ai.defineFlow(

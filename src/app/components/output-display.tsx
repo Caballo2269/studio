@@ -16,7 +16,7 @@ interface OutputDisplayProps {
   title?: string;
 }
 
-export default function OutputDisplay({ isLoading, output, error, title = "Output" }: OutputDisplayProps) {
+export default function OutputDisplay({ isLoading, output, error, title = "Resultado" }: OutputDisplayProps) {
   const [hasCopied, setHasCopied] = React.useState(false);
   const { toast } = useToast();
 
@@ -24,15 +24,15 @@ export default function OutputDisplay({ isLoading, output, error, title = "Outpu
     navigator.clipboard.writeText(output).then(() => {
       setHasCopied(true);
       toast({
-        title: "Copied to clipboard!",
-        description: "The generated text has been copied.",
+        title: "¡Copiado al portapapeles!",
+        description: "El texto generado ha sido copiado.",
       });
       setTimeout(() => setHasCopied(false), 2000);
     }).catch(err => {
       toast({
         variant: "destructive",
-        title: "Failed to copy",
-        description: "Could not copy text to clipboard.",
+        title: "Error al copiar",
+        description: "No se pudo copiar el texto al portapapeles.",
       });
     });
   };
@@ -58,7 +58,7 @@ export default function OutputDisplay({ isLoading, output, error, title = "Outpu
     if (output) {
       return <p className="whitespace-pre-wrap">{output}</p>;
     }
-    return <p className="text-muted-foreground">The AI's response will appear here.</p>;
+    return <p className="text-muted-foreground">La respuesta de la IA aparecerá aquí.</p>;
   };
 
   return (
@@ -66,7 +66,7 @@ export default function OutputDisplay({ isLoading, output, error, title = "Outpu
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline">{title}</CardTitle>
         {output && !isLoading && (
-          <Button variant="ghost" size="icon" onClick={handleCopy} aria-label="Copy to clipboard">
+          <Button variant="ghost" size="icon" onClick={handleCopy} aria-label="Copiar al portapapeles">
             {hasCopied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
           </Button>
         )}
