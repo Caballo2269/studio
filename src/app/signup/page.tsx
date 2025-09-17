@@ -9,12 +9,13 @@ import { auth } from '@/lib/firebase';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AiGreneLogo } from '../components/aigrene-logo';
 
 const formSchema = z.object({
   email: z.string().email('Por favor, introduce un correo electrónico válido.'),
@@ -91,7 +92,7 @@ export default function SignupPage() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center justify-center gap-2 text-center mb-6">
-          <Sparkles className="h-10 w-10 text-primary" />
+          <AiGreneLogo />
           <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">
             Crea tu cuenta en AiGrene <span className="text-red-500" style={{filter: 'drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 5px #39ff14)'}}>☣</span>
           </h1>

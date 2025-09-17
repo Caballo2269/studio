@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { AiGreneLogo } from './aigrene-logo';
 
 export default function Header() {
   const { user, signOut } = useAuth();
@@ -50,7 +51,7 @@ export default function Header() {
           </DropdownMenu>
         )}
       </div>
-      <Sparkles className="h-10 w-10 text-primary" />
+      <AiGreneLogo />
       <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
         AiGrene <span className="text-red-500" style={{filter: 'drop-shadow(0 0 3px #39ff14) drop-shadow(0 0 5px #39ff14)'}}>☣</span>
       </h1>
