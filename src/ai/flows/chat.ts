@@ -53,6 +53,6 @@ const chatFlow = ai.defineFlow(
       prompt: message
     });
     
-    return { reply: result.text() };
+    return { reply: result.text };
   }
 );
